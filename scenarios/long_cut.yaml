@@ -1,0 +1,82 @@
+# Long slot designed to exercise the wear / thermal couplings that the 4 s
+# nominal scenario leaves dormant. ~16 min of cutting at nominal action; tool
+# temperature reaches steady state, wear grows to ~0.1 mm, and the wear-driven
+# force amplification φ(W) becomes visibly non-trivial.
+
+machine:
+  max_spindle_rpm: 18000
+  max_feed_mm_per_min: 5000
+  max_axial_depth_mm: 10
+  max_power_w: 7500
+  efficiency: 0.8
+
+tool:
+  diameter_mm: 10.0
+  flutes: 4
+  corner_radius_mm: 0.5
+  initial_wear_mm: 0.0
+  breakage_force_n: 4000.0
+  breakage_sharpness: 0.005
+
+material:
+  name: AL6061
+  k_c11: 800.0
+  m_c: 0.25
+  alpha_w: 2.0
+
+operation:
+  type: slot_milling
+  length_mm: 25000.0
+  ambient_c: 25.0
+
+initial_action:
+  spindle_rpm: 8000
+  feed_mm_per_min: 1500
+  axial_depth_mm: 2.0
+  coolant: true
+
+sensors:
+  force_noise_std: 5.0
+  power_noise_std: 50.0
+  vibration_noise_std: 0.05
+  temperature_noise_std: 1.0
+  process_vibration_std: 0.0
+
+simulation:
+  dt_seconds: 0.05
+  seed: 1234
+  max_steps: 200000
+
+physics:
+  thermal:
+    tool_tau_seconds: 8.0
+    tool_gain_k: 0.18
+    workpiece_tau_seconds: 30.0
+    workpiece_gain_k: 0.04
+    coolant_beta: 0.6
+    tool_max_c: 250.0
+    workpiece_max_c: 120.0
+  wear:
+    k_w: 2.5e-11
+    a_exp: 3.0
+    b_exp: 0.5
+    t_ref_c: 300.0
+  roughness:
+    gamma_w: 8.0
+    gamma_v: 2.0
+  vibration:
+    v0: 0.05
+    c1: 2.0e-4
+    c2: 0.5
+  chatter:
+    ap_crit_min: 1.5
+    ap_crit_max: 8.0
+    fz_ref: 0.08
+    w1: 1.0
+    w2: 0.4
+    w3: 0.5
+    threshold: 1.5
+  dimensional:
+    c_force: 2.0e-5
+    c_thermal: 1.5e-4
+    c_wear: 2.0e-2
